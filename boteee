@@ -1,0 +1,49 @@
+-- إنشاء الواجهة برمجياً لضمان العمل 100%
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local TpButton = Instance.new("TextButton")
+local Speed20 = Instance.new("TextButton")
+local Speed50 = Instance.new("TextButton")
+local Title = Instance.new("TextLabel")
+
+-- إعدادات الواجهة
+ScreenGui.Parent = game.CoreGui
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+MainFrame.Position = UDim2.new(0.4, 0, 0.4, 0)
+MainFrame.Size = UDim2.new(0, 200, 0, 250)
+MainFrame.Active = true
+MainFrame.Draggable = true -- تقدر تحرك القائمة بيدك
+
+Title.Parent = MainFrame
+Title.Text = "Bote Ried Hub"
+Title.Size = UDim2.new(1, 0, 0, 40)
+Title.TextColor3 = Color3.new(1, 1, 1)
+Title.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+
+-- زر الوصول للنهاية
+TpButton.Parent = MainFrame
+TpButton.Text = "TP END (النهاية)"
+TpButton.Position = UDim2.new(0.1, 0, 0.25, 0)
+TpButton.Size = UDim2.new(0.8, 0, 0, 40)
+TpButton.MouseButton1Click:Connect(function()
+    game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(-55, 63, 9485)
+end)
+
+-- زر سرعة 20
+Speed20.Parent = MainFrame
+Speed20.Text = "Speed 20"
+Speed20.Position = UDim2.new(0.1, 0, 0.45, 0)
+Speed20.Size = UDim2.new(0.8, 0, 0, 40)
+Speed20.MouseButton1Click:Connect(function()
+    game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 20
+end)
+
+-- زر سرعة 50
+Speed50.Parent = MainFrame
+Speed50.Text = "Speed 50"
+Speed50.Position = UDim2.new(0.1, 0, 0.65, 0)
+Speed50.Size = UDim2.new(0.8, 0, 0, 40)
+Speed50.MouseButton1Click:Connect(function()
+    game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 50
+end)
